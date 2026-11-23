@@ -1,6 +1,6 @@
 ---
 title: "How do households respond to perceived income uncertainty?"
-subtitle: '<div class="title-logo-row"><img src="figs/logos/title-logo-row.svg" alt="University of Copenhagen, CEBI, SAFE, and Goethe University GSEFM"></div><span class="title-evidence">Evidence from consumption, saving and debt repayment</span><br><span class="title-conference">7th Joint Conference on Expectation Survey</span><br><span class="title-organizers">Bank of Canada · New York Fed · ECB · Bank of Mexico</span><br><span class="title-date">13 November 2026</span>'
+subtitle: '<div class="title-logo-row"><img src="figs/logos/title-logo-row.svg" alt="University of Copenhagen, CEBI, SAFE, and Goethe University GSEFM"></div><span class="title-evidence">Evidence from consumption, saving and debt repayment</span><br><span class="title-conference">CEBI Lunch Seminar</span><br><span class="title-date">23 November 2026</span>'
 author: "Xiaoting (Jasmine) Chen"
 institute: "University of Copenhagen &amp; CEBI (Visiting PhD student)<br>Leibniz Institute for Financial Research SAFE &amp; Goethe University Frankfurt (Main base)"
 format:
@@ -63,7 +63,7 @@ link-citations: false
 
 1. **Measurement:** Measure households’ perceived uncertainty about future income [@manski_survey_2018; @wang_perceived_2023; @caplin_subjective_2023].
 
-2. **Causal identification:** Obtain exogenous variation in income uncertainty while holding expected income constant.
+2. **Causal identification:** Exogenously manipulate the income uncertainty while holding expected income uncertainty constant.
 
 :::
 
@@ -78,11 +78,11 @@ link-citations: false
 1. **Measurement: perceived uncertainty about future income**
 
    [**My solution:** directly elicit perceived income uncertainty.]{.challenge-solution}<br>
-   [**How:**]{.design-how} the probabilistic income question in the German central bank household online survey. [Question example](#measure){.example-button} [Sample](#sample){.example-button}
+   [**How:**]{.design-how} the probabilistic income question in the German central bank household online survey. [Probabilistic question](#measure){.example-button} [Sample](#sample){.example-button}
 
-2. **Causal identification: vary uncertainty while holding expected income constant**
+2. **Causal identification: exogenously manipulate income uncertainty through mean-preserving spreads**
 
-   [**My solution:** exogenously vary income uncertainty through mean-preserving spreads.]{.challenge-solution}<br>
+   [**My solution:** hold expected income constant while varying uncertainty.]{.challenge-solution}<br>
    [**How:**]{.design-how} randomly assign income spreads in a vignette experiment. [Vignette example](#mean-preserving-spread){.example-button}
 :::
 :::
@@ -94,7 +94,7 @@ link-citations: false
 ::: {.paper-survey}
 **Survey question**
 
-Imagine the following scenarios: over the next 12 months, your household income will either **increase by 20% or decrease by 20%**. Both scenarios would happen with **equal chance**.
+Imagine the following scenarios: over the next 12 months, your household income will either **increase by 20% or decrease by 20% relative to your current household income**. Both scenarios would happen with **equal chance**.
 
 Only based on the above information, how would you now allocate your **current month's household income**?
 
@@ -116,14 +116,18 @@ The experiment is in the November 2025 wave. The panel period refers to the data
 ## This paper (2/2) {#paper-secondary}
 
 ::: {.prose}
-The secondary challenge: identify how **the same household** responds to different levels of income uncertainty.
+**Secondary contribution: a within-subject design provides direct evidence for the panel identification challenge**
 
-[**My solution:** use within-subject treatments to compare the same household’s decisions across uncertainty levels.]{.challenge-solution}
+Observational comparisons confound income uncertainty with sorting, preference heterogeneity, and changes in expected income.
 
-[**How:**]{.design-how} elicit allocations repeatedly as income uncertainty changes. Does the same household adapt to the new uncertainty level? Do decisions depend on the intermediate uncertainty level or the final uncertainty level? [Survey flow](#design){.example-button}
+[Related literature: @dynan_how_1993; @kazarosian_precautionary_1997; @guiso_income_1996.]{.source}
+
+[**My solution:** hold the same household in the panel and exogenously vary uncertainty across repeated choices.]{.challenge-solution}
+
+[**How:**]{.design-how} compare each household with itself as uncertainty changes, while holding expected income constant. [Survey flow](#design){.example-button}
 :::
 
-![](figs/survey-flow-stages-1-3.svg){width="1100" height="320" fig-alt="Stage 1: guaranteed unchanged income. Stage 2: randomly assign groups 1 and 2 to ±20% income uncertainty and groups 3 and 4 to ±40%. Stage 3: group 1 moves to ±40% and group 3 moves to ±20%. Each spread has 50–50 probabilities; expected income stays fixed. Elicit spending, saving and debt repayment at each stage."}
+![](figs/survey-flow-stages-1-3.svg){width="1100" height="320" fig-alt="Stage 0: guaranteed unchanged income. Stage 1: randomly assign groups 1 and 2 to ±20% income uncertainty and groups 3 and 4 to ±40%. Stage 2: group 1 moves to ±40% and group 3 moves to ±20%. Each spread has 50–50 probabilities; expected income stays fixed. Elicit spending, saving and debt repayment at each stage."}
 
 ::: {.notes}
 The diagram shows the income-uncertainty sequences. Groups 2 and 4 proceed to the separate ambiguity component after Stage 2 and are omitted from Stage 3 here.
@@ -203,7 +207,9 @@ The first strand establishes the precautionary-saving mechanism. Skinner (1988) 
 
 [Vignette example](#mean-preserving-spread){.example-button}
 [Density question example](#measure){.example-button}
-[Income uncertainty distribution](#income-uncertainty-distribution){.example-button}
+[Why 20? Why 40?](#income-uncertainty-distribution){.example-button}
+[Who reports low uncertainty?](#low-uncertainty){.example-button}
+[How much do households adjust?](#intensive){.example-button}
 
 ::: {.notes}
 This slide focuses on the main challenges. Stage 0 elicits perceived income uncertainty using the BOP-HH probabilistic question and records prior allocations. Stage 1 elicits allocations under guaranteed unchanged income. Stage 2 randomly assigns groups 1 and 2 to ±20% and groups 3 and 4 to ±40%, with equal probabilities of income increases and decreases. Expected income is fixed across these scenarios, but need not equal prior expected income. Allocations concern current monthly income and are stated choices. The original stage numbering is retained; estimation labels that exclude prior collection call these stages 0 and 1. Subsequent within-subject changes are shown on This paper (2/2).
@@ -524,11 +530,44 @@ Detailed estimates of allocation-share changes relative to guaranteed income. St
 [Back to adjustment magnitudes](#intensive){.example-button onclick="Reveal.slide(Reveal.getIndices(document.getElementById('intensive')).h, Reveal.getIndices(document.getElementById('intensive')).v); return false;"}
 
 
-## Distribution of perceived income uncertainty {#income-uncertainty-distribution visibility="uncounted"}
+## Why ±20% and ±40%? {#income-uncertainty-distribution visibility="uncounted"}
 
-![](figs/sd_to_hhinc_weighted_density_p99.png){width="1100" height="660" fig-alt="Survey-weighted distribution of perceived household income uncertainty relative to household income in wave 71 among respondents aged 20–65. Values above the 99th percentile are omitted. The mean is 0.059, median 0.03, 25th percentile 0, and 95th percentile 0.221."}
+::: {.uncertainty-rationale}
+::: {.figwrap}
+![](figs/sd_to_hhinc_weighted_density_p99.png){fig-alt="Survey-weighted distribution of perceived household income uncertainty relative to household income in wave 71 among respondents aged 20–65. Values above the 99th percentile are omitted. The mean is 0.059, median 0.03, 25th percentile 0, and 95th percentile 0.221."}
+:::
+::: {.prose}
+- **Why ±20%?** Median uncertainty is 3%; the 95th percentile is 22.1%.
+- **Why ±40%?**
+  - **Policy support:** Unemployment insurance replaces 60% of net earnings, implying roughly a 40% earnings loss (§149 SGB III).
+  - **Realistic case:** Job loss or a switch to part-time work can remove a comparable share of household income.
+:::
+:::
 
-[Back to Main challenges](#design){.example-button onclick="Reveal.slide(Reveal.getIndices(document.getElementById('design')).h, Reveal.getIndices(document.getElementById('design')).v); return false;"}
+```{=html}
+<div class="slide-links">
+  <a class="example-button" href="#/low-uncertainty">Who reports low uncertainty?</a>
+  <a class="example-button" href="#/design" onclick="Reveal.slide(Reveal.getIndices(document.getElementById('design')).h, Reveal.getIndices(document.getElementById('design')).v); return false;">Back to Main challenges</a>
+</div>
+```
+
+## Who reports zero or low income uncertainty? {#low-uncertainty visibility="uncounted"}
+
+::: {.low-uncertainty-layout}
+::: {.figwrap}
+![](figs/low_uncertainty_by_characteristic.png){fig-alt="Low-uncertainty rates by household characteristic. Low uncertainty is defined as perceived standard deviation relative to household income of at most 0.02."}
+:::
+::: {.figwrap}
+![](figs/low_uncertainty_statistics_table.png){fig-alt="Statistical tests comparing characteristics of respondents reporting zero or small perceived income uncertainty."}
+:::
+:::
+
+```{=html}
+<div class="slide-links">
+  <a class="example-button" href="#/income-uncertainty-distribution">Back to Why 20? Why 40?</a>
+  <a class="example-button" href="#/design" onclick="Reveal.slide(Reveal.getIndices(document.getElementById('design')).h, Reveal.getIndices(document.getElementById('design')).v); return false;">Back to Main challenges</a>
+</div>
+```
 
 ## Direction of adjustment {#adjustment-direction visibility="uncounted"}
 
@@ -746,7 +785,7 @@ The question at the top of the figure is a paraphrase. The chart uses the same t
 ::: {.prose}
 [Survey question]{.colhead}
 
-Imagine the following scenarios: over the next 12 months, your household income will either **increase by 20% or decrease by 20%**. Both scenarios would happen with **equal chance**.
+Imagine the following scenarios: over the next 12 months, your household income will either **increase by 20% or decrease by 20% relative to your current household income**. Both scenarios would happen with **equal chance**.
 
 Only based on the above information, how would you now allocate your **current month's household income**?
 
